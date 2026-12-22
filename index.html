@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#09090d">
+<title>Для Кристины ♡</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#09090d;--panel:#131219;--pink:#e6a0b5;--muted:#a9a0aa;--white:#f7f1f4}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#25151f 0%,#0d0b11 42%,#08080b 100%);color:var(--white);font-family:Georgia,"Times New Roman",serif;display:flex;justify-content:center;align-items:center;padding:24px 18px calc(28px + env(safe-area-inset-bottom));}
+.app{width:100%;max-width:430px;min-height:560px;display:flex;flex-direction:column;justify-content:center;position:relative}
+.top{display:flex;align-items:center;gap:12px;padding:0 2px 24px;border-bottom:1px solid #ffffff14;margin-bottom:26px}
+.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#63384b,#21131d);color:#f4c4d2;font-size:21px;box-shadow:0 0 24px #d7799b24}
+.name{font-size:16px;letter-spacing:.3px}.sub{font:11px Arial,sans-serif;color:var(--muted);margin-top:4px}
+.screen{display:none;animation:appear .55s ease}.screen.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.kicker{text-align:center;color:var(--pink);font:10px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;margin-bottom:18px}
+h1{font-size:clamp(34px,10vw,46px);font-weight:normal;line-height:1.08;text-align:center;margin:0 0 18px;letter-spacing:-1px}
+h2{font-size:28px;font-weight:normal;text-align:center;margin:0 0 12px}
+p{font-size:16px;line-height:1.7;color:#d4cbd1;text-align:center;margin:0 auto 24px;max-width:340px}
+.heart{font-size:35px;text-align:center;color:var(--pink);margin:10px 0 22px;text-shadow:0 0 28px #e6a0b555}
+.btn{width:100%;border:1px solid #d88da64d;border-radius:14px;background:linear-gradient(120deg,#63394b,#39222f);color:#fff;padding:16px 18px;font:14px Arial,sans-serif;letter-spacing:.5px;cursor:pointer;transition:.2s}
+.btn:active{transform:scale(.985)}
+.secondary{background:transparent;border-color:#ffffff20;color:#d8cbd2;margin-top:10px}
+.progress{display:flex;gap:7px;justify-content:center;margin:0 0 28px}
+.dot{width:26px;height:3px;border-radius:8px;background:#ffffff20}.dot.done{background:var(--pink)}
+.question{font-size:25px;line-height:1.25;text-align:center;margin:0 auto 25px;max-width:340px}
+.input{width:100%;padding:16px 15px;border-radius:13px;border:1px solid #ffffff24;background:#100e14;color:#fff;font-size:16px;outline:none;text-align:center;margin-bottom:12px}
+.input:focus{border-color:#d88da6aa}
+.hint{min-height:20px;text-align:center;color:var(--pink);font:12px Arial,sans-serif;margin:2px 0 16px}
+.note{font:11px Arial,sans-serif;color:#887e88;text-align:center;margin-top:22px}
+.letter{border:1px solid #d88da633;background:linear-gradient(160deg,#17121a,#100e14);border-radius:18px;padding:24px 20px;box-shadow:0 15px 50px #0007}
+.letter p{text-align:left;font-size:15px;line-height:1.8;margin:0;color:#e3d9df}
+.letter .sign{text-align:center;color:var(--pink);margin-top:20px;font-size:20px}
+.footer{text-align:center;color:#706773;font:10px Arial,sans-serif;letter-spacing:2px;margin-top:24px}
+@media(max-height:700px){body{padding-top:12px}.app{min-height:0}.top{margin-bottom:18px;padding-bottom:16px}.heart{margin:4px 0 12px}p{margin-bottom:16px}}
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="top">
+    <div class="avatar">♡</div>
+    <div><div class="name">Для Кристины ♡</div><div class="sub">личное сообщение</div></div>
+  </header>
+
+  <section class="screen active" id="welcome">
+    <div class="kicker">только для тебя</div>
+    <div class="heart">♡</div>
+    <h1>Привет,<br>Кристина</h1>
+    <p>Я приготовил для тебя кое-что особенное. Ответь на три маленьких вопроса — и тебя будет ждать кое-что важное.</p>
+    <button class="btn" onclick="startQuiz()">Открыть моё послание&nbsp; ♡</button>
+    <div class="footer">С ЛЮБОВЬЮ · ДЛЯ ТЕБЯ</div>
+  </section>
+
+  <section class="screen" id="quiz">
+    <div class="progress"><span class="dot" id="d0"></span><span class="dot" id="d1"></span><span class="dot" id="d2"></span></div>
+    <div class="kicker" id="step">вопрос 1 из 3</div>
+    <div class="question" id="question"></div>
+    <input class="input" id="answer" type="text" autocomplete="off" placeholder="Твой ответ…">
+    <div class="hint" id="hint"></div>
+    <button class="btn" onclick="checkAnswer()">Ответить&nbsp; ♡</button>
+    <div class="note">Не торопись. Вспомни наши моменты.</div>
+  </section>
+
+  <section class="screen" id="success">
+    <div class="kicker">это для тебя</div>
+    <div class="heart">♡</div>
+    <h1 style="font-size:38px">Кристина,<br>я тебя люблю</h1>
+    <div class="letter">
+      <p>Кристина, я хочу, чтобы ты знала, насколько ты мне дорога. Я очень сильно тебя люблю, ценю каждую минуту, проведённую с тобой, и благодарен за то, что ты есть в моей жизни. Ты делаешь мои дни счастливее. Я хочу продолжать создавать с тобой новые воспоминания, радовать тебя и быть рядом. Спасибо тебе за всё. Я очень тебя люблю. ❤️</p>
+      <div class="sign">♡</div>
+    </div>
+    <div class="footer">ВСЁ ЭТО — ДЛЯ ТЕБЯ</div>
+  </section>
+</main>
+<script>
+const tg = window.Telegram && window.Telegram.WebApp;
+if (tg) { tg.ready(); tg.expand(); try { tg.setHeaderColor("#09090d"); tg.setBackgroundColor("#09090d"); } catch(e) {} }
+const questions = [
+  {q:"Когда я тебе написал впервые?", ok:v=>["5 октября","05 октября","5.10","05.10","5/10","05/10","5-10","05-10","5 октября."].includes(v)},
+  {q:"Когда мы пошли в кино в первый раз?", ok:v=>["9 октября","09 октября","9.10","09.10","9/10","09/10","9-10","09-10","9 октября."].includes(v)},
+  {q:"Как я люблю тебя называть? ♡", ok:v=>["пузость","пузостик","моя пузость"].includes(v)}
+];
+let current=0;
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));document.getElementById(id).classList.add("active");}
+function startQuiz(){current=0;show("quiz");renderQuestion();}
+function normalize(s){return s.toLowerCase().trim().replace(/ё/g,"е").replace(/\s+/g," ").replace(/[,.]/g,"");}
+function renderQuestion(){
+ document.getElementById("step").textContent=`вопрос ${current+1} из 3`;
+ document.getElementById("question").textContent=questions[current].q;
+ document.getElementById("answer").value="";
+ document.getElementById("hint").textContent="";
+ for(let i=0;i<3;i++)document.getElementById("d"+i).classList.toggle("done",i<current);
+ document.getElementById("answer").focus({preventScroll:true});
+}
+function checkAnswer(){
+ const value=normalize(document.getElementById("answer").value);
+ const hint=document.getElementById("hint");
+ if(!value){hint.textContent="Напиши ответ ♡";return;}
+ if(questions[current].ok(value)){
+   current++;
+   if(current===3){show("success");}
+   else renderQuestion();
+ } else {hint.textContent="Попробуй ещё раз. Ты обязательно вспомнишь ♡";}
+}
+document.getElementById("answer").addEventListener("keydown",e=>{if(e.key==="Enter")checkAnswer();});
+</script>
+</body>
+</html>
